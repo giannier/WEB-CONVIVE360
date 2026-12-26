@@ -60,6 +60,17 @@ function pruneDir(src, dest) {
   for (const file of listFiles(dest)) {
     if (!exists(path.join(src, path.relative(dest, file)))) fs.rmSync(file);
   }
+  pruneEmptyDirs(dest);
+}
+
+/** Removes empty directories below root (root itself is kept). */
+function pruneEmptyDirs(root) {
+  for (const entry of fs.readdirSync(root, {withFileTypes: true})) {
+    if (!entry.isDirectory()) continue;
+    const dir = path.join(root, entry.name);
+    pruneEmptyDirs(dir);
+    if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+  }
 }
 
 function parseFrontMatter(text) {
@@ -220,6 +231,7 @@ function build() {
   const assetsSrc = path.join(SRC, 'assets');
   const copied = copyDir(assetsSrc, path.join(DIST, 'assets'));
   pruneDir(assetsSrc, path.join(DIST, 'assets'));
+  pruneEmptyDirs(DIST);
   // src/public/** goes to the root of dist/ (.htaccess, robots.txt, ...)
   copyDir(path.join(SRC, 'public'), DIST);
 

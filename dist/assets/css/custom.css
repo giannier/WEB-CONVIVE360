@@ -134,13 +134,33 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-/* Inicio: second row of market cards, centred (the first row keeps its original design) */
-.elementor .elementor-element.elementor-element-5a6850fd { padding-bottom: 1em; }
-.elementor .elementor-element.convive-row-center { padding: 0 0 7em; }
-.elementor .elementor-element.convive-row-center > .elementor-container { justify-content: center; }
+/* Inicio: market cards reuse the Servicios card component; badge, key facts and price live in the panel */
+.elementor .elementor-element.convive-market { padding: 10px 0 7em; }
 @media (max-width: 1024px) {
-  .elementor .elementor-element.convive-row-center { padding-bottom: 3em; }
+  .elementor .elementor-element.convive-market { padding-bottom: 3em; }
 }
+.convive-cards .convive-card .convive-card__badge {
+  align-self: flex-start;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--e-global-color-d49ac81, #f2b705);
+  color: #002337;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.convive-cards .convive-card .convive-card__badge--search {
+  background: #002337;
+  color: #fff;
+}
+.convive-cards .convive-card .convive-card__price {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #002337;
+}
+.convive-cards .convive-card .convive-card__text:has(+ .convive-card__price) { margin-bottom: 8px; }
 
 /* Phone and e-mail links inside Elementor headings keep the heading look */
 .elementor-widget-heading .elementor-heading-title a {

@@ -35,7 +35,7 @@ Edita `src/layouts/header.html` o `footer.html`; el cambio se aplica a todas las
 
 Las tarjetas de Inicio y Servicios enlazan a una página de detalle con la imagen grande (clic = ampliar), ficha, precio y botones de WhatsApp / llamada. Todas usan `src/layouts/listing.html`.
 
-1. Copia una página existente, por ejemplo `src/pages/propiedades/departamento-lince.html`, a `src/pages/propiedades/<nombre>.html` (o `vehiculos/`). La URL sale de la ruta.
+1. Copia una página existente, por ejemplo `src/pages/propiedades/casa-la-encantada-de-villa.html`, a `src/pages/propiedades/<nombre>.html` (o `vehiculos/`). La URL sale de la ruta.
 2. Cambia el front matter: `title`, `description`, `path`, `elementor_id` (número que no se repita), `heading`, `breadcrumb`, `badge`, `price` (déjalo vacío si no hay precio), `image` / `image_zoom` (ruta bajo `assets/`; para afiches usa la versión de 1200 px y otra de 1600 px), `image_alt` (sin comillas), `cta_label` y `wa_text` (el mensaje de WhatsApp; el enlace de la página se añade solo).
 3. Edita los dos bloques del final: `<!-- @slot specs -->` (una `<li>` por característica) y `<!-- @slot details -->` (párrafos de descripción).
 4. Para que aparezca en «Otras oportunidades» agrega una tarjeta en `listing.html` (con su `{{#unless is_xxx}}`) y pon `is_xxx: 1` en su propia página para que no se muestre a sí misma.
