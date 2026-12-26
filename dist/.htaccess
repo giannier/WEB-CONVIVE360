@@ -14,6 +14,10 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^\.(?!well-known) - [F]
+
+  # The Git repo is cloned in public_html, so block the project sources (only dist/ output must be public)
+  RewriteRule ^(src|tools|node_modules|_raw|dist)(/|$) - [F]
+  RewriteRule ^(build\.mjs|package(-lock)?\.json|README\.md)$ - [F]
 </IfModule>
 
 # Compression
