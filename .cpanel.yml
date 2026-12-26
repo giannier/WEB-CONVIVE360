@@ -4,7 +4,6 @@
 # Workflow: edit src/ -> `npm run build` -> commit (src + dist) -> push -> deploy in cPanel.
 deployment:
   tasks:
-    # TODO: replace CPANELUSER with your cPanel username (and the folder if the site is not in public_html).
-    - export DEPLOYPATH=/home/CPANELUSER/public_html/
+    - export DEPLOYPATH=/home/convive1/public_html/
     # "dist/." (with the dot) also copies hidden files such as .htaccess.
     - /bin/cp -R dist/. $DEPLOYPATH
