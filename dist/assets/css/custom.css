@@ -33,6 +33,97 @@
   background: #002337;
 }
 
+/* Servicios: portfolio cards (article.convive-card). Poster shown whole in a 4:5 box, text panel below,
+   button pinned to the bottom so every card has the same height. */
+.convive-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.convive-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  color: #002337;
+  box-shadow: 0 8px 28px rgba(0, 35, 55, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.convive-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(0, 35, 55, 0.22);
+}
+.convive-card__media {
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: #e9edf0;
+}
+.convive-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.convive-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 22px 24px;
+  text-align: left;
+}
+.convive-cards .convive-card .convive-card__label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #6b7c88;
+}
+.convive-cards .convive-card .convive-card__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #002337;
+}
+.convive-cards .convive-card .convive-card__text {
+  margin: 0 0 20px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #3a4a55;
+}
+.convive-cards .convive-card .convive-card__button {
+  display: block;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background-color: var(--e-global-color-d49ac81, #f2b705);
+  color: var(--e-global-color-secondary, #002337);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.convive-cards .convive-card .convive-card__button:hover,
+.convive-cards .convive-card .convive-card__button:focus-visible {
+  background-color: var(--e-global-color-332724a, #002337);
+  color: var(--e-global-color-text, #fff);
+}
+@media (max-width: 1024px) {
+  .convive-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+}
+@media (max-width: 767px) {
+  .convive-cards { grid-template-columns: minmax(0, 1fr); max-width: 420px; gap: 24px; }
+}
+
 /* Brand poster used as a side image (Inicio, "¿Por qué elegirnos?") */
 .elementor .elementor-element.convive-poster-img img {
   display: block;
