@@ -1,0 +1,16 @@
+{
+  "name": "convive360-static",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static clone of convive360.com with reusable header/footer layouts and a zero-dependency build.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "dev": "node build.mjs --serve",
+    "check": "node tools/check-assets.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "test:forms": "node tools/test-forms.mjs"
+  }
+}

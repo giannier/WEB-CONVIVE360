@@ -1,0 +1,234 @@
+---
+title: Libro de Reclamaciones – Convive 360
+description: Libro de Reclamaciones virtual de Convive 360. Registra tu reclamo o queja sobre nuestros servicios.
+path: libro-de-reclamaciones/
+elementor_id: 320
+body_class: wp-singular page-template-default page page-id-320 wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-11
+---
+<main id="content" class="site-main post-320 page type-page status-publish hentry">
+
+			<div class="page-header">
+			<h1 class="entry-title">Libro de Reclamaciones</h1>		</div>
+
+	<div class="page-content">
+
+        <div class="wrapper claim-wong center">
+            <div class="content">
+        <section class="libro-content"><!-- Submission opens WhatsApp with a structured message (assets/js/forms.js, libroSections in whatsapp-message.js). Provincia/Distrito are plain text inputs (no backend). -->
+        <form id="rt_form_libro" method="post" data-site-form="libro" data-wa-form="Libro de Reclamaciones">
+        <div id="responsive-form" class="clearfix">
+            <div class="rt-libro-company">
+                <div class="rt-libro-company-details">
+                    <div><strong>Hoja de Reclamación – Libro de Reclamaciones virtual</strong></div>
+                    <div><strong>Razón social:</strong> {{site.legal.name}}</div>
+                    <div><strong>RUC:</strong> {{site.legal.ruc}}</div>
+                    <div><strong>Domicilio:</strong> {{site.legal.address}}</div>
+                    <div><strong>Correo:</strong> <a href="mailto:{{site.email}}">{{site.email}}</a></div>
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full"><h2 class="title">Identificación del consumidor reclamante
+                <b class="alert" style="font-size: 10px">* Datos requeridos</b></h2> </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-half">Nombre <b class="alert">*</b>
+                    <input type="text" name="nombres" value="" size="40" class="required" placeholder="Nombre" >
+                </div>
+                <div class="column-half">Primer apellido <b class="alert">*</b>
+                    <input type="text" name="paterno" value="" size="40" class="required" placeholder="Primer apellido" >
+                </div>
+                <div class="column-half">Segundo apellido <b class="alert">*</b>
+                    <input type="text" name="materno" value="" size="40" class="required" placeholder="Segundo apellido" >
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-half"><label class="rt-libro-field-label" for="tipo_doc">Tipo de documentación <b class="alert">*</b></label>
+                    <select id="tipo_doc" name="tipo_doc" class="required" >
+                        <option value="">Selección de documentación</option>
+                        <option value="1">DNI</option>
+                        <option value="2">CE</option>
+                        <option value="3">Pasaporte</option>
+                        <option value="4">RUC</option>
+                    </select>
+                </div>
+                <div class="column-half">Número de documentación <b class="alert">*</b>
+                    <input type="text" name="nro_doc" value="" size="40" placeholder="Número de documentación " class="required" >
+                </div>
+                <div class="column-half">Celular <b class="alert">*</b>
+                    <input type="tel" name="cel" value="" size="40" placeholder="Celular" class="required">
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-half"><label class="rt-libro-field-label" for="dep">Departamento <b class="alert">*</b></label>
+                    <select id="dep" name="dep" class="required" >
+                        <option value="">Seleccionar departamento</option><option value="1">AMAZONAS</option><option value="2">ANCASH</option><option value="3">APURIMAC</option><option value="4">AREQUIPA</option><option value="5">AYACUCHO</option><option value="6">CAJAMARCA</option><option value="7">CALLAO</option><option value="8">CUSCO</option><option value="9">HUANCAVELICA</option><option value="10">HUANUCO</option><option value="11">ICA</option><option value="12">JUNIN</option><option value="13">LA LIBERTAD</option><option value="14">LAMBAYEQUE</option><option value="15">LIMA</option><option value="16">LORETO</option><option value="17">MADRE DE DIOS</option><option value="18">MOQUEGUA</option><option value="19">PASCO</option><option value="20">PIURA</option><option value="21">PUNO</option><option value="22">SAN MARTIN</option><option value="23">TACNA</option><option value="24">TUMBES</option><option value="25">UCAYALI</option> </select>
+                </div>
+                <div class="column-half"><label class="rt-libro-field-label" for="prov">Provincia <b class="alert">*</b></label>
+                    <input type="text" id="prov" name="prov" value="" size="40" class="required" placeholder="Provincia">
+                </div>
+                <div class="column-half"> <label class="rt-libro-field-label" for="dist">Distrito <b class="alert">*</b></label>
+                    <input type="text" id="dist" name="dist" value="" size="40" class="required" placeholder="Distrito">
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-half ">Dirección <b class="alert">*</b>
+                    <input type="text" name="direccion" value="" size="40" placeholder="Dirección" class="required" >
+                </div>
+                 <div class="column-half rt-libro-extra-field">Referencia
+                    <input type="text" name="referencia" value="" size="40" id="referencia" placeholder="Referencia" >
+                </div>
+                 <div class="column-half">Correo electrónico <b class="alert">*</b>
+                    <input type="email" name="correo" value="" size="40" placeholder="Correo electrónico" class="required">
+                </div>
+            </div>
+            <div class="form-row-libro">
+            <div class="column-full" style="text-align: center;"><br></div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-half"> ¿Eres menor de edad?
+                </div>
+                <div class="column-half">Si
+                    <input type="radio" id="si" class="edad" name="flag_menor"  value="1">
+                </div>
+                <div class="column-half">No
+                    <input type="radio" id="no" class="edad" name="flag_menor" value="0">
+                </div>
+            </div>
+            <div class="form-row-libro" id="title_tutor" style="display: none;" >
+                <div class="column-full" style="text-align: center;"><h2 class="title">Padre / Madre / Tutor</h2> </div>
+            </div>
+            <div class="form-row-libro" id="datos_tutor" style="display: none;" >
+                <div class="column-two">Nombre
+                    <input type="text" name="nombre_tutor" value="" size="40" placeholder="Nombre " >
+                </div>
+                <div class="column-two">Correo electrónico
+                    <input type="text" name="correo_tutor" value="" size="40" placeholder="Correo electrónico " >
+                </div>
+            </div>
+            <div class="form-row-libro" id="doc_tutor" style="display: none;" >
+                <div class="column-two"><label class="rt-libro-field-label" for="tipo_doc_tutor">Tipo de documentación</label>
+                    <select id="tipo_doc_tutor" name="tipo_doc_tutor" >
+                        <option value="">Selección de documentación</option>
+                        <option value="1">DNI</option>
+                        <option value="2">CE</option>
+                        <option value="3">Pasaporte</option>
+                        <option value="4">RUC</option>
+                    </select>
+                </div>
+                <div class="column-two">Número de documento
+                    <input type="text" name="nro_doc_tutor" value="" size="40" placeholder="Número de documento" >
+                </div>
+            </div>
+            <div class="form-row-libro">
+            <div class="column-full" style="text-align: center;"><br></div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full"><h2 class="title"> Detalle del reclamo y orden del consumidor <b class="alert" style="font-size: 9px">* Datos requeridos</b></h2></div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-half"><label class="rt-libro-field-label" for="tipo_reclamo">Tipo de reclamo <b class="alert">*</b></label>
+                    <select id="tipo_reclamo" name="tipo_reclamo" class="required">
+                        <option value="">Tipo de reclamo</option>
+                        <option value="1">Reclamo (1)</option>
+                        <option value="2">Queja (2)</option>
+                    </select>
+                </div>
+                <div class="column-half"><label class="rt-libro-field-label" for="tipo_consumo">Tipo de consumo <b class="alert">*</b></label>
+                    <select id="tipo_consumo" name="tipo_consumo" class="required">
+                        <option value="">Tipo de consumo</option>
+                        <option value="1">Producto</option>
+                        <option value="2">Servicio</option>
+                    </select>
+                </div>
+                <div class="column-half">N º de pedido. <b class="alert">*</b>
+                    <input type="text" name="nro_pedido" value="" size="40" placeholder="Nº Pedido" class="required">
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-half">Fecha de reclamación / queja
+                    <input type="text" name="fch_reclamo" value="" size="40" readonly>
+                </div>
+                <div class="column-half">Proveedor
+                    <input type="text" name="proveedor" value="" size="40" placeholder="Proveedor" >
+                </div>
+                <div class="column-half">Monto reclamado (S/.)
+                    <input type="text" name="monto_reclamado" value="" size="40" placeholder="Monto reclamado" >
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full" style="text-align: center;">
+                    Descripción del producto o servicio <b class="alert">*</b>
+                    <textarea name="descripcion" class="required"></textarea>
+                </div>
+            </div>
+            <div class="form-row-libro rt-libro-extra-field">
+                <div class="column-half">Fecha de compra
+                    <input type="date" name="fch_compra" value="" size="40" placeholder="00/00/0000" >
+                </div>
+                <div class="column-half">Fecha de consumo
+                    <input type="date" name="fch_consumo" value="" size="40" placeholder="00/00/0000" >
+                </div>
+                <div class="column-half">Fecha de caducidad
+                    <input type="date" name="fch_vencimiento" value="" size="40" placeholder="00/00/0000" >
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full" style="text-align: center;">
+                   Detalle de la reclamación o queja, según lo indicado por el cliente: <b class="alert">*</b>
+                    <textarea name="detalle_reclamo" class="required" ></textarea>
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full" style="text-align: center;">
+                    Pedido del Cliente: <b class="alert">*</b>
+                    <textarea name="pedido_cliente"  class="required"></textarea>
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full" style="">
+                   <b class="alert">(1)</b>  <strong style="color:#333333">Reclamo:</strong><i style="color:#7d7d7d"> Desacuerdo relacionado con productos y / o servicios.</i><br>
+                   <b class="alert">(2)</b>  <strong style="color:#333333">Queja:</strong> <i style="color:#7d7d7d">Desacuerdo no relacionado con productos y / o servicios; o, malestar o insatisfacción con la atención al público. </i><br>
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-two">
+                <input type="checkbox" name="acepto" value="1">
+                    Declaro que soy el dueño del servicio y acepto el contenido de este formulario al declarar bajo Declaración Jurada la veracidad de los hechos descritos.
+                </div>
+                <div class="column-two" style="font-size:10px">
+                <b class="alert">*</b> La formulación del reclamo no excluye el recurso a otros medios de resolución de controversias ni es un requisito previo para presentar una denuncia ante el Indecopi. <br>
+                <b class="alert">*</b> El proveedor debe dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles (D.S. N° 011-2011-PCM, modificado por D.S. N° 101-2022-PCM).<br>
+                <b class="alert">*</b> Con la firma de este documento, el cliente autoriza a ser contactado después de la tramitación de la reclamación para evaluar la calidad y satisfacción del proceso de atención de reclamaciones.
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full">
+                    <label class="rt-libro-consent"><input type="checkbox" name="politica" value="1" class="required"> <span class="rt-libro-consent-text">He leído y acepto la <a href="{{root}}politica-de-privacidad/" target="_blank" rel="noopener">Política de privacidad</a></span></label>
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full" style="font-size:12px">
+                    Al enviar este formulario se abrirá WhatsApp con el detalle de tu reclamo o queja ya redactado; debes pulsar «Enviar» en WhatsApp para que llegue a Convive 360. Conserva ese mensaje como constancia. Te responderemos por el medio que indiques en el plazo legal de quince (15) días hábiles. Para consultas sobre tu reclamo escribe a <a href="mailto:{{site.email}}">{{site.email}}</a>.
+                </div>
+            </div>
+            <div class="form-row-libro">
+                <div class="column-full" style="text-align: center;">
+                    <input type="submit" id="guardar_libro_reclamacion" name="guardar_libro_reclamacion" value="Enviar">
+                </div>
+            </div>
+        </div>
+    </form></section></div></div>
+
+
+			</div>
+
+
+</main>
+
+<!-- @slot head -->
+<link rel="stylesheet" href="{{root}}assets/vendor/wp-includes/css/dist/block-library/style.min.css">
+<link rel="stylesheet" href="{{root}}assets/vendor/libro-de-reclamaciones-y-quejas/css/libro_admin.css">
+
+<!-- @slot scripts -->
+<script src="{{root}}assets/vendor/libro-de-reclamaciones-y-quejas/js/jquery.validate.min.js"></script>
+<script src="{{root}}assets/vendor/libro-de-reclamaciones-y-quejas/js/libro_script_admin.js"></script>

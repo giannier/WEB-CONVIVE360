@@ -1,0 +1,311 @@
+/* Your own style overrides. Loaded last on every page, so anything here wins over the Elementor CSS. */
+
+/* Sticky header: stays visible while scrolling (header section id = b4c6e99 in layouts/header.html) */
+.elementor-element-b4c6e99 {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+/* Poster cards (class "convive-poster" on a call-to-action widget).
+   The background is a full 4:5 poster, so it is shown uncropped (box has the same ratio) with no tint,
+   and the title/description move to a solid panel below it instead of covering the poster text. */
+.elementor .elementor-element.convive-poster .elementor-cta {
+  display: flex;
+  flex-direction: column;
+}
+.elementor .elementor-element.convive-poster .elementor-cta .elementor-cta__bg-wrapper {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+.elementor .elementor-element.convive-poster .elementor-cta .elementor-cta__bg {
+  background-size: cover;
+  background-position: center top;
+}
+.elementor .elementor-element.convive-poster .elementor-cta .elementor-cta__bg-overlay {
+  display: none;
+}
+.elementor .elementor-element.convive-poster .elementor-cta .elementor-cta__content {
+  min-height: 0;
+  padding: 1.1em 1.4em;
+  background: #002337;
+}
+
+/* Brand poster used as a side image (Inicio, "¿Por qué elegirnos?") */
+.elementor .elementor-element.convive-poster-img img {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Inicio: second row of market cards, centred (the first row keeps its original design) */
+.elementor .elementor-element.elementor-element-5a6850fd { padding-bottom: 1em; }
+.elementor .elementor-element.convive-row-center { padding: 0 0 7em; }
+.elementor .elementor-element.convive-row-center > .elementor-container { justify-content: center; }
+@media (max-width: 1024px) {
+  .elementor .elementor-element.convive-row-center { padding-bottom: 3em; }
+}
+
+/* Phone and e-mail links inside Elementor headings keep the heading look */
+.elementor-widget-heading .elementor-heading-title a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.elementor-widget-heading .elementor-heading-title a:hover,
+.elementor-widget-heading .elementor-heading-title a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Privacy-policy consent checkbox shown in every form */
+.elementor-form .site-form-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.elementor-form .site-form-consent input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  margin-top: 4px;
+}
+.elementor-form .site-form-consent a { text-decoration: underline; }
+
+/* Legal pages (términos, privacidad, cookies): readable long-form typography */
+.legal-doc {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.legal-doc h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.2; }
+.legal-doc h2 { margin: 2em 0 0.5em; font-size: 1.4rem; }
+.legal-doc h3 { margin: 1.5em 0 0.4em; font-size: 1.12rem; }
+.legal-doc p, .legal-doc ul, .legal-doc ol { margin: 0 0 1em; }
+.legal-doc ul, .legal-doc ol { padding-left: 1.4em; }
+.legal-doc li { margin-bottom: 0.4em; }
+.legal-doc a { text-decoration: underline; }
+.legal-doc .legal-updated { margin-bottom: 1.5em; font-size: 0.95rem; opacity: 0.75; }
+.legal-doc .legal-notice {
+  margin: 0 0 2em;
+  padding: 12px 16px;
+  border-left: 4px solid #002337;
+  background: #f1f4f6;
+  font-size: 0.95rem;
+}
+.legal-doc mark.legal-placeholder {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #fff3a3;
+  color: inherit;
+}
+.legal-doc .legal-table-wrap { margin: 0 0 1.5em; overflow-x: auto; }
+.legal-doc table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.legal-doc th, .legal-doc td { padding: 8px 10px; border: 1px solid #d5dbe0; text-align: left; vertical-align: top; }
+.legal-doc th { background: #f1f4f6; }
+
+/* Feedback message used by assets/js/forms.js (forms that open WhatsApp) */
+.site-form-message {
+  margin-top: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  border-radius: 4px;
+}
+.site-form-message.is-success { background: #e6f4ea; color: #1e6b34; }
+.site-form-message.is-error { background: #fdecea; color: #b3261e; }
+
+/* ==========================================================================
+   Footer (src/layouts/footer.html + footer-bar.html)
+   4 columns on desktop -> 2 on tablet -> 1 on mobile. Classes use the "cv-footer" prefix
+   (the Hello theme already owns ".site-footer").
+   ========================================================================== */
+.cv-footer {
+  --cv-footer-bg: #02022c;
+  --cv-footer-bar: #030359;
+  --cv-footer-accent: #ffb81c;
+  --cv-footer-text: #ffffff;
+  --cv-footer-muted: rgba(255, 255, 255, 0.72);
+  --cv-footer-line: rgba(255, 255, 255, 0.12);
+  position: relative;
+  isolation: isolate;
+  background: var(--cv-footer-bg);
+  color: var(--cv-footer-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cv-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/uploads/2026/01/bg_footer.png") top left / auto no-repeat;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.cv-footer ul { list-style: none; margin: 0; padding: 0; }
+.cv-footer a { color: inherit; text-decoration: none; transition: color 0.2s, background-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.cv-footer a:focus-visible { outline: 2px solid var(--cv-footer-accent); outline-offset: 3px; border-radius: 4px; }
+
+.cv-footer__main { padding: 72px 24px 56px; }
+.cv-footer__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1.4fr 1fr;
+  gap: 48px 40px;
+}
+.cv-footer__col { min-width: 0; }
+
+.cv-footer .cv-footer__title {
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  position: relative;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--cv-footer-text);
+}
+.cv-footer .cv-footer__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cv-footer-accent);
+}
+
+/* 1. Brand */
+.cv-footer__logo { display: inline-block; margin-bottom: 18px; }
+.cv-footer__logo img { display: block; width: 180px; max-width: 100%; height: auto; }
+.cv-footer .cv-footer__blurb { margin: 0 0 22px; max-width: 34ch; color: var(--cv-footer-muted); }
+.cv-footer__social { display: flex; flex-wrap: wrap; gap: 10px; }
+.cv-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+.cv-footer__social svg { width: 17px; height: 17px; fill: var(--cv-footer-text); transition: fill 0.2s; }
+.cv-footer__social a:hover,
+.cv-footer__social a:focus-visible { background: var(--cv-footer-accent); transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3); }
+.cv-footer__social a:hover svg,
+.cv-footer__social a:focus-visible svg { fill: var(--cv-footer-bg); }
+.cv-footer__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 2. Links */
+.cv-footer__links li + li { margin-top: 12px; }
+.cv-footer__links a { display: inline-flex; align-items: center; gap: 6px; color: var(--cv-footer-muted); }
+.cv-footer__links svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--cv-footer-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.cv-footer__links a:hover,
+.cv-footer__links a:focus-visible { color: var(--cv-footer-accent); }
+.cv-footer__links a:hover svg,
+.cv-footer__links a:focus-visible svg { transform: translateX(4px); }
+
+/* 3. Contact */
+.cv-footer__contact li { display: flex; align-items: flex-start; gap: 14px; }
+.cv-footer__contact li + li { margin-top: 16px; }
+.cv-footer__contact > li > svg {
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  fill: none;
+  stroke: var(--cv-footer-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv-footer__contact li > span { min-width: 0; padding-top: 1px; overflow-wrap: anywhere; }
+.cv-footer__label { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cv-footer-muted); }
+.cv-footer__contact a:hover,
+.cv-footer__contact a:focus-visible { color: var(--cv-footer-accent); }
+
+/* 4. Complaints book */
+.cv-footer__claims-link { display: block; width: 220px; max-width: 100%; }
+.cv-footer__claims-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.cv-footer__claims-link:hover img,
+.cv-footer__claims-link:focus-visible img { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); }
+.cv-footer__claims-caption { display: block; margin-top: 12px; font-size: 0.9rem; color: var(--cv-footer-muted); }
+.cv-footer__claims-link:hover .cv-footer__claims-caption { color: var(--cv-footer-accent); }
+
+/* Bottom bar */
+.cv-footer__bar { padding-inline: 24px; background: var(--cv-footer-bar); border-top: 1px solid var(--cv-footer-line); }
+.cv-footer__bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  font-size: 0.875rem;
+}
+.cv-footer .cv-footer__copy { margin: 0; color: var(--cv-footer-muted); }
+.cv-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; }
+.cv-footer__legal li + li::before { content: "·"; margin: 0 12px; color: var(--cv-footer-muted); }
+.cv-footer__legal a { color: var(--cv-footer-text); }
+.cv-footer__legal a:hover,
+.cv-footer__legal a:focus-visible { color: var(--cv-footer-accent); text-decoration: underline; }
+
+@media (max-width: 1024px) {
+  .cv-footer__main { padding: 56px 24px 44px; }
+  .cv-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; }
+}
+@media (max-width: 640px) {
+  .cv-footer { font-size: 16px; }
+  .cv-footer__main { padding: 44px 20px 36px; }
+  .cv-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .cv-footer__bar { padding-inline: 20px; }
+  .cv-footer__bar-inner { flex-direction: column; justify-content: center; text-align: center; }
+  .cv-footer__legal { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-footer a, .cv-footer svg, .cv-footer img { transition: none !important; transform: none !important; }
+}

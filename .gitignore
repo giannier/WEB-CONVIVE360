@@ -1,0 +1,10 @@
+node_modules/
+_raw/
+.DS_Store
+Thumbs.db
+*.log
+
+# Heavy source materials (posters/brochure originals) and local tooling
+/*.jpeg
+/*.pdf
+.atl/
