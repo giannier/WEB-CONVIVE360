@@ -8,3 +8,16 @@ Thumbs.db
 /*.jpeg
 /*.pdf
 .atl/
+
+# cPanel deploys dist/ into the repo root (public_html). Ignore everything at the root except the
+# project files below, so the deployed copies never show up as "uncommitted changes".
+/*
+!/.gitignore
+!/.cpanel.yml
+!/.editorconfig
+!/README.md
+!/build.mjs
+!/package.json
+!/src/
+!/tools/
+!/dist/
